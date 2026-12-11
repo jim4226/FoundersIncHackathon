@@ -7,7 +7,7 @@ becomes a design history an agent can read.
 - **When and who:** built on the evening of 24 July 2026 at the Founders Inc
   night hack. A teammate wrote the gesture module (`gesture/`) and the reject
   flow; I built the rest with an AI coding assistant, as the commit history
-  shows. Last code change merged to `main` on 6 August 2026.
+  shows. The bench was merged into `main` on 6 August 2026.
 - **What it does:** a Python server (FastAPI and WebSockets) fuses a Muse EEG
   headband (an effort score from blink rate, alpha and stillness, weighted 60,
   25 and 15 %), a desk camera or a phone paired by QR code (object detection
