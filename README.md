@@ -5,8 +5,9 @@ gestures feed one event stream, so that a session at a physical workbench
 becomes a design history an agent can read.
 
 - **When and who:** built on the evening of 24 July 2026 at the Founders Inc
-  night hack, with a teammate who wrote the gesture module (`gesture/`) and the
-  reject flow. Last merged to `main` on 6 August 2026; no changes since.
+  night hack. A teammate wrote the gesture module (`gesture/`) and the reject
+  flow; I built the rest with an AI coding assistant, as the commit history
+  shows. Last code change merged to `main` on 6 August 2026.
 - **What it does:** a Python server (FastAPI and WebSockets) fuses a Muse EEG
   headband (an effort score from blink rate, alpha and stillness, weighted 60,
   25 and 15 %), a desk camera or a phone paired by QR code (object detection
@@ -15,21 +16,24 @@ becomes a design history an agent can read.
   is held for review. Requests typed to the project agent pass the same gate.
 - **How far it got:** checked against a simulated EEG subject: effort 94/100 at
   6 blinks/min when focused, 20/100 at 28 blinks/min when diffuse, 4 of 4 gaze
-  zones correct (see "Simulator checks" below). `web/live-demo.mp4` is a
-  55-second recording of the bench running on the hardware at the event.
+  zones correct (see "Simulator checks" below).
+  [A 55-second recording](https://foundersinchacknight.netlify.app/live-demo.mp4)
+  shows the bench running on the hardware (also in the repo as
+  `web/live-demo.mp4`).
 - **Try it without hardware:**
   [foundersinchacknight.netlify.app](https://foundersinchacknight.netlify.app)
   serves the same pages on a browser simulator, and every simulated page is
   stamped `DEMO`.
 - **Security:** on `main` the server listens on every network interface without
-  authentication, so run it only on a network you trust. A fix is open as draft
-  pull request #14.
+  authentication, so run it only on a network you trust. A fix is open as
+  [draft pull request #14](https://github.com/jim4226/FoundersIncHackathon/pull/14).
 - **Licence:** none yet.
 
 Bench is a hackathon side project, separate from my research. My work in
 biomechanics, wearable robotics and imaging is at [jaronm.com](https://jaronm.com).
 
-The rest of this file is the original write-up from the hackathon.
+The rest of this file is the original write-up from the hackathon, with four
+small corrections.
 
 ---
 
@@ -406,7 +410,7 @@ backend/agent.py           the effort gate
 backend/server.py          WebSocket + REST
 gesture/                   MediaPipe thumbs up/down (teammate's module)
 desk/                      desk camera: object detection + hand landmarks
-web/surface.html           Boxic Surface — the projected table, served at /
+web/surface.html           Boxic Surface — the projected table, served at /surface
 web/landing.html           the explainer, at /about on the hosted copy
 web/demo.js                browser-side bench, for when nothing answers
 web/index.html             control view
