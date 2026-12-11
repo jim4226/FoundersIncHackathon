@@ -1,5 +1,40 @@
 # Bench
 
+A hackathon prototype from July 2026. An EEG headband, a desk camera and hand
+gestures feed one event stream, so that a session at a physical workbench
+becomes a design history an agent can read.
+
+- **When and who:** built on the evening of 24 July 2026 at the Founders Inc
+  night hack, with a teammate who wrote the gesture module (`gesture/`) and the
+  reject flow. Last merged to `main` on 6 August 2026; no changes since.
+- **What it does:** a Python server (FastAPI and WebSockets) fuses a Muse EEG
+  headband (an effort score from blink rate, alpha and stillness, weighted 60,
+  25 and 15 %), a desk camera or a phone paired by QR code (object detection
+  and MediaPipe hand landmarks) and MediaPipe thumbs-up/down votes. An approval
+  given while focused promotes a design; the same approval given while diffuse
+  is held for review. Requests typed to the project agent pass the same gate.
+- **How far it got:** checked against a simulated EEG subject: effort 94/100 at
+  6 blinks/min when focused, 20/100 at 28 blinks/min when diffuse, 4 of 4 gaze
+  zones correct (see "Simulator checks" below). `web/live-demo.mp4` is a
+  55-second recording of the bench running on the hardware at the event.
+- **Try it without hardware:**
+  [foundersinchacknight.netlify.app](https://foundersinchacknight.netlify.app)
+  serves the same pages on a browser simulator, and every simulated page is
+  stamped `DEMO`.
+- **Security:** on `main` the server listens on every network interface without
+  authentication, so run it only on a network you trust. A fix is open as draft
+  pull request #14.
+- **Licence:** none yet.
+
+Bench is a hackathon side project, separate from my research. My work in
+biomechanics, wearable robotics and imaging is at [jaronm.com](https://jaronm.com).
+
+The rest of this file is the original write-up from the hackathon.
+
+---
+
+## Why Bench
+
 **The workbench knows what you're looking at, and how hard you're thinking.**
 
 Physical products get built in a mess. CAD lives in two different packages, the
@@ -14,16 +49,16 @@ reason over.
 
 ---
 
-## The three pieces
+## The pieces
 
 | Piece | What it does | Status |
 |---|---|---|
-| **Desk view** | Second camera over the desk. Detects whatever you put down and draws the overlay on a second screen. Our own stand-in for Prism. | ✅ Built (`desk/`) |
-| **Phone camera** | Scan a QR code and the phone *becomes* the desk camera. No second webcam. | ✅ Built (`backend/phone.py`) |
-| **Control view** | The operator's screen. Effort breakdown, project history, agent console, stage controls. | ✅ Built |
-| **Operator state** | Muse EEG. Effort level, and a deliberate flag gesture. | ✅ Built and tested |
-| **Gesture** | MediaPipe thumbs-up/down → `design_vote` on `ws://localhost:8765`. | ✅ Built (`gesture/`) |
-| **Boxic** | The living project record for hardware. Where history, versions and decisions actually live. | ✅ Mapped (`backend/boxic.py`) — needs one write tool |
+| **Desk view** | Second camera over the desk. Detects whatever you put down and draws the overlay on a second screen. Our own stand-in for Prism. | Built (`desk/`) |
+| **Phone camera** | Scan a QR code and the phone *becomes* the desk camera. No second webcam. | Built (`backend/phone.py`) |
+| **Control view** | The operator's screen. Effort breakdown, project history, agent console, stage controls. | Built |
+| **Operator state** | Muse EEG. Effort level, and a deliberate flag gesture. | Built and tested |
+| **Gesture** | MediaPipe thumbs-up/down → `design_vote` on `ws://localhost:8765`. | Built (`gesture/`) |
+| **Boxic** | The living project record for hardware. Where history, versions and decisions actually live. | Mapped (`backend/boxic.py`); needs one write tool |
 
 ### How the three inputs divide the work
 
@@ -130,9 +165,9 @@ dipole one way so it is **differential** (AF7 − AF8).
 
 ---
 
-## Measured performance
+## Simulator checks
 
-From `backend/eeg` against the simulated subject:
+From `backend/eeg` against the simulated subject, not a person:
 
 ```
 focused          effort 94/100 at  6.0 blinks/min
