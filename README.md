@@ -5,8 +5,8 @@ gestures feed one event stream, so that a session at a physical workbench
 becomes a design history an agent can read.
 
 - **When and who:** built on the evening of 24 July 2026 at the Founders Inc
-  night hack. A teammate wrote the gesture module (`gesture/`) and the reject
-  flow; I built the rest with an AI coding assistant, as the commit history
+  night hack. A teammate wrote the gesture server (`gesture/gesture_server.py`)
+  and the reject flow; I built the rest with an AI coding assistant, as the commit history
   shows. The bench was merged into `main` on 6 August 2026.
 - **What it does:** a Python server (FastAPI and WebSockets) fuses a Muse EEG
   headband (an effort score from blink rate, alpha and stillness, weighted 60,
@@ -33,7 +33,7 @@ Bench is a hackathon side project, separate from my research. My work in
 biomechanics, wearable robotics and imaging is at [jaronm.com](https://jaronm.com).
 
 The rest of this file is the original write-up from the hackathon, with four
-small corrections.
+small corrections and a new first heading.
 
 ---
 
