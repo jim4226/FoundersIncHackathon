@@ -75,7 +75,7 @@ on a network you trust.
 
 | Variable | Effect |
 |---|---|
-| `ANTHROPIC_API_KEY` | Lets the project agent answer with Claude. Without it the agent runs offline with canned replies, and the effort gate behaves the same. |
+| `ANTHROPIC_API_KEY` | Lets the project agent answer with Claude. Without it the agent runs offline and writes its replies from the project record, and the effort gate behaves the same. |
 | `AGENT_MODEL` | Model name for the live agent (default set in `backend/agent.py`). |
 | `EEG_SOURCE` | `sim` (default), `osc` (Mind Monitor) or `brainflow`. See "Run it" below for a real Muse. |
 | `BENCH_HOST`, `BENCH_PAIR_TOKEN` | Address and token in the phone-pairing QR code. |
@@ -96,7 +96,7 @@ python -m pytest
 ```
 
 13 smoke tests, about 17 seconds: the pages and API serve, the WebSocket
-streams, the agent's effort gate holds a low-effort change and merges a
+streams, the agent's effort gate challenges a low-effort change and merges a
 high-effort one (offline), and the simulated subject scores above 65 when
 focused and below 35 when diffuse. That last test runs in real time.
 
