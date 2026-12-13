@@ -32,6 +32,87 @@ becomes a design history an agent can read.
 Bench is a hackathon side project, separate from my research. My work in
 biomechanics, wearable robotics and imaging is at [jaronm.com](https://jaronm.com).
 
+## Run it locally, without hardware
+
+![The control view running on the simulated EEG subject, with a synthetic desk and scripted votes](docs/control-view.png)
+
+*The control view on the simulated subject, with `desk_server.py --synthetic`
+and `mock_votes.py --script` running. No headband, camera or phone attached.*
+
+You need Python 3.12 (3.13 also works, except for the real gesture camera; see
+below) and about 1.2 GB of disk for the virtual environment, most of it
+MediaPipe, OpenCV and BrainFlow.
+
+```bash
+git clone https://github.com/jim4226/FoundersIncHackathon.git
+cd FoundersIncHackathon
+python3.12 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python -m backend.server           # simulated EEG subject is the default
+```
+
+Open <http://localhost:8000> for the control view. The arrow keys move the
+simulated subject's gaze (left/right) and effort (up/down); `b` is a deliberate
+double-blink. The effort score appears after a 10-second calibration. The desk
+view is at <http://localhost:8000/desk> and the session record at
+<http://localhost:8000/project>.
+
+For the full loop, start these in two more terminals (same venv, repo root):
+
+```bash
+python desk/desk_server.py --synthetic --headless   # fake desk with two objects
+python gesture/mock_votes.py --script               # approve/reject every 8 s
+```
+
+`python gesture/mock_votes.py` without `--script` reads `a` (approve), `r`
+(reject) and `q` (quit) from the keyboard instead.
+
+The server listens on every network interface (see Security above), so run it
+on a network you trust.
+
+### Optional settings
+
+| Variable | Effect |
+|---|---|
+| `ANTHROPIC_API_KEY` | Lets the project agent answer with Claude. Without it the agent runs offline with canned replies, and the effort gate behaves the same. |
+| `AGENT_MODEL` | Model name for the live agent (default set in `backend/agent.py`). |
+| `EEG_SOURCE` | `sim` (default), `osc` (Mind Monitor) or `brainflow`. See "Run it" below for a real Muse. |
+| `BENCH_HOST`, `BENCH_PAIR_TOKEN` | Address and token in the phone-pairing QR code. |
+
+The real gesture camera (`gesture/gesture_server.py`) needs a webcam, the
+`gesture_recognizer.task` model (download command in
+[`gesture/README.md`](gesture/README.md)) and MediaPipe 0.10.21, which
+`requirements.txt` installs on Python 3.12 and below. On 3.13 only newer
+MediaPipe releases install, and those no longer include the API the gesture
+module uses, so use `mock_votes.py` there. Phone pairing (`--https`), the
+overhead webcam and a real Muse are covered under "Run it" below.
+
+### Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
+13 smoke tests, about 17 seconds: the pages and API serve, the WebSocket
+streams, the agent's effort gate holds a low-effort change and merges a
+high-effort one (offline), and the simulated subject scores above 65 when
+focused and below 35 when diffuse. That last test runs in real time.
+
+### Layout
+
+```
+backend/     FastAPI server, EEG pipeline (backend/eeg/), desk/phone vision, agent
+desk/        overhead-webcam service (--synthetic for no camera)
+gesture/     MediaPipe thumbs-up/down module (a teammate's) and mock_votes.py
+web/         the pages; also deployed as-is to the hosted demo
+tests/       smoke tests
+docs/        the screenshot above
+```
+
+A file-by-file map is under "Architecture" below.
+
 The rest of this file is the original write-up from the hackathon, with four
 small corrections and a new first heading.
 
