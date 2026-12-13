@@ -84,8 +84,8 @@ The real gesture camera (`gesture/gesture_server.py`) needs a webcam, the
 `gesture_recognizer.task` model (download command in
 [`gesture/README.md`](gesture/README.md)) and MediaPipe 0.10.21, which
 `requirements.txt` installs on Python 3.12 and below. On 3.13 only newer
-MediaPipe releases install, and those no longer include the API the gesture
-module uses, so use `mock_votes.py` there. Phone pairing (`--https`), the
+MediaPipe releases install, and the current one (1.4.0) no longer includes the
+API the gesture module uses, so use `mock_votes.py` there. Phone pairing (`--https`), the
 overhead webcam and a real Muse are covered under "Run it" below.
 
 ### Tests

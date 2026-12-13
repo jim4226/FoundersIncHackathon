@@ -22,9 +22,9 @@ segno>=1.6
 # just cannot report which one your hand is on. Also needs the model:
 #   curl -o desk/hand_landmarker.task https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
 # On headless Linux: apt-get install libgles2 libegl1
-# gesture/gesture_server.py uses mp.solutions, which mediapipe removed in
-# 0.10.30; 0.10.21 is the last release that has it, and it has wheels only for
-# Python 3.9-3.12. On 3.13+ the newer mediapipe still serves desk hand tracking,
+# gesture/gesture_server.py uses mp.solutions, which current mediapipe (1.4.0)
+# no longer has. 0.10.21 has it, with wheels only for Python 3.9-3.12. On 3.13+
+# only the newer releases install: desk hand tracking still works with them,
 # and gesture/mock_votes.py stands in for the gesture camera.
 mediapipe==0.10.21; python_version < "3.13"
 mediapipe>=0.10.30; python_version >= "3.13"
